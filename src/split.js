@@ -34,7 +34,7 @@ export function splitCsv(csv, { rows: maxRows, maxBytes } = {}) {
 
   for (const group of csv.groups()) {
     const rows = group.rows.map((i) => csv.rows[i]);
-    const bytes = maxBytes ? rowBytes(rows.map((r) => (r.length >= csv.headers.length ? r : [...r, ...Array(csv.headers.length - r.length).fill('')]))) : 0;
+    const bytes = rowBytes(rows.map((r) => (r.length >= csv.headers.length ? r : [...r, ...Array(csv.headers.length - r.length).fill('')])));
     const tooManyRows = maxRows && rows.length > maxRows;
     const tooBig = maxBytes && headerBytes + bytes > maxBytes;
     if (tooManyRows || tooBig) {
