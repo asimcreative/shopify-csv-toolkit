@@ -1,0 +1,33 @@
+# Changelog
+
+All notable changes to this project are documented in this file. The format
+follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the
+project uses [Semantic Versioning](https://semver.org/).
+
+## 1.0.0 - 2026-12-16
+
+First public release.
+
+### Added
+
+- `validate` command: missing handles, orphan variant/image rows, duplicate
+  SKUs, non-numeric or negative prices, compare-at below price, missing image
+  alt text, SEO title over 70 and description over 320 characters, duplicate
+  option combinations, non-adjacent product rows, TRUE/FALSE and Status
+  values. Spreadsheet row numbers, `--strict`, `--limit` and `--json`.
+- `price` command: `--increase` / `--decrease` by percentage or amount,
+  `--set`, `--round-to none|9|99|.99|whole` (rounding follows the direction of
+  the change), `--filter` on vendor, type, tag, status, handle and SKU with
+  `!=` exclusion, `--keep-compare`, `--scale-compare`, `--dry-run`, `--json`.
+  Rows without a price (image rows) are never touched; free items stay free.
+- `stats` command: products, variants, image rows, vendors, types, status,
+  tracked and out-of-stock variants, items on sale, price range, average and
+  median.
+- `split` command: by `--rows` and/or `--max-size`, never separating a
+  product's rows, with oversize warnings and `--dry-run`.
+- Round-trip safe CSV reading and writing on top of csv-parse and
+  csv-stringify: BOM, CRLF/LF, multi-line quoted cells, column order and
+  unknown columns preserved; UTF-16 files rejected with a clear message.
+- Library API: `ProductCsv`, `validate`, `updatePrices`, `computeStats`,
+  `splitCsv` and the CSV and money helpers.
+- Documented exit codes (0-4).
