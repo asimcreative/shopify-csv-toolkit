@@ -149,8 +149,9 @@ export function validate(csv) {
     for (const i of g.rows) {
       const row = csv.rows[i];
       if (!csv.isVariantRow(row)) continue;
-      const combo = [C.option1Value, C.option2Value, C.option3Value].map((c) => csv.get(row, c).toLowerCase()).join(' / ');
-      if (combo === ' / ' + ' / ') continue;
+      const values = [C.option1Value, C.option2Value, C.option3Value].map((c) => csv.get(row, c).toLowerCase());
+      if (values.every((v) => v === '')) continue;
+      const combo = values.join(' / ');
       if (combos.has(combo)) {
         warn(i, C.option1Value, 'duplicate-variant', `Same option values as row ${ProductCsv.rowNumber(combos.get(combo))} in "${g.handle}"`, g.handle);
       } else combos.set(combo, i);
