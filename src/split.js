@@ -14,8 +14,9 @@ import { stringifyCsv } from './csv.js';
  * @returns {{ chunks: import('./product-csv.js').ProductCsv[], oversized: Array<{ handle: string, rows: number, bytes: number }> }}
  */
 export function splitCsv(csv, { rows: maxRows, maxBytes } = {}) {
-  if (!maxRows && !maxBytes) throw new Error('Give a row limit (--rows) and/or a size limit (--max-size)');
   if (maxRows !== undefined && (!Number.isInteger(maxRows) || maxRows < 1)) throw new Error('--rows must be a positive whole number');
+  if (maxBytes !== undefined && (!Number.isInteger(maxBytes) || maxBytes < 1)) throw new Error('--max-size must be a positive number of bytes');
+  if (!maxRows && !maxBytes) throw new Error('Give a row limit (--rows) and/or a size limit (--max-size)');
 
   const format = { bom: false, eol: csv.eol };
   const headerBytes = Buffer.byteLength(stringifyCsv({ headers: csv.headers, rows: [] }, format)) + (csv.bom ? 3 : 0);
