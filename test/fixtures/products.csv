@@ -1,0 +1,16 @@
+﻿Handle,Title,Body (HTML),Vendor,Product Category,Type,Tags,Published,Option1 Name,Option1 Value,Option2 Name,Option2 Value,Option3 Name,Option3 Value,Variant SKU,Variant Grams,Variant Inventory Tracker,Variant Inventory Qty,Variant Inventory Policy,Variant Fulfillment Service,Variant Price,Variant Compare At Price,Variant Requires Shipping,Variant Taxable,Variant Barcode,Image Src,Image Position,Image Alt Text,Gift Card,SEO Title,SEO Description,Google Shopping / Gender,Variant Image,Variant Weight Unit,Cost per item,Status
+classic-tee,Classic Tee,"<p>Soft 100% cotton tee, pre-shrunk.</p>
+<ul>
+  <li>Fabric: 180 GSM, ""combed"" cotton</li>
+  <li>Fit: regular, true to size</li>
+</ul>",Asim Apparel,Apparel & Accessories > Clothing > Shirts & Tops,T-Shirt,"cotton, summer, sale",TRUE,Size,S,Color,Black,,,TEE-BLK-S,180,shopify,12,deny,manual,1999.00,2499.00,TRUE,TRUE,0012345678905,https://cdn.example.com/files/tee-front.jpg,1,"Classic Tee in black, front",FALSE,Classic Cotton Tee | Asim Apparel,"A soft, pre-shrunk cotton tee for everyday wear.",Unisex,,kg,850.00,active
+classic-tee,,,,,,,,,M,,Black,,,TEE-BLK-M,190,shopify,8,deny,manual,1999.00,2499.00,TRUE,TRUE,,https://cdn.example.com/files/tee-back.jpg,2,"Classic Tee in black, back",,,,,,kg,850.00,
+classic-tee,,,,,,,,,L,,Black,,,TEE-BLK-L,200,shopify,3,deny,manual,2099.00,,TRUE,TRUE,,,,,,,,,,kg,900.00,
+classic-tee,,,,,,,,,,,,,,,,,,,,,,,,,https://cdn.example.com/files/tee-detail.jpg,3,Fabric close-up,,,,,,,,
+leather-wallet,Leather Wallet,"<p>Hand-stitched, full-grain leather.</p><p>Fits 8 cards, cash &amp; coins.</p>",Karachi Leather Co,"Apparel & Accessories > Handbags, Wallets & Cases > Wallets & Money Clips",Accessories,"leather, gifts",TRUE,Title,Default Title,,,,,WAL-001,120,shopify,0,deny,manual,3450,,TRUE,TRUE,,https://cdn.example.com/files/wallet.jpg,1,Brown leather wallet,FALSE,Full-Grain Leather Wallet,Hand-stitched in Karachi.,,,kg,,active
+ceramic-mug,Ceramic Mug,"<p>350 ml stoneware mug.
+Dishwasher safe, microwave safe.</p>",Clay Works,,Kitchen,"gifts, kitchen",FALSE,Color,White,,,,,MUG-WHT,400,shopify,25,deny,manual,899.50,999.00,TRUE,TRUE,,https://cdn.example.com/files/mug-white.jpg,1,White ceramic mug,FALSE,,,,,kg,,draft
+ceramic-mug,,,,,,,,,Blue,,,,,MUG-BLU,400,shopify,0,deny,manual,899.50,999.00,TRUE,TRUE,,,,,,,,,https://cdn.example.com/files/mug-blue.jpg,kg,,
+gift-card,Gift Card,<p>Let them choose.</p>,Asim Apparel,,Gift Card,gift card,TRUE,Denomination,1000,,,,,,0,,0,deny,manual,1000.00,,FALSE,FALSE,,,,,TRUE,,,,,,,active
+gift-card,,,,,,,,,2500,,,,,,0,,0,deny,manual,2500.00,,FALSE,FALSE,,,,,,,,,,,,
+gift-card,,,,,,,,,5000,,,,,,0,,0,deny,manual,5000.00,,FALSE,FALSE,,,,,,,,,,,,

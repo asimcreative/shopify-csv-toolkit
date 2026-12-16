@@ -1,0 +1,8 @@
+Handle,Title,Body (HTML),Vendor,Product Category,Type,Tags,Published,Option1 Name,Option1 Value,Option2 Name,Option2 Value,Option3 Name,Option3 Value,Variant SKU,Variant Grams,Variant Inventory Tracker,Variant Inventory Qty,Variant Inventory Policy,Variant Fulfillment Service,Variant Price,Variant Compare At Price,Variant Requires Shipping,Variant Taxable,Variant Barcode,Image Src,Image Position,Image Alt Text,Gift Card,SEO Title,SEO Description,Google Shopping / Gender,Variant Image,Variant Weight Unit,Cost per item,Status
+good-shirt,Good Shirt,,Asim Apparel,,Shirt,,,Size,M,,,,,SHIRT-M,0,shopify,4,deny,manual,2500,2000,TRUE,TRUE,,https://cdn.example.com/files/shirt.jpg,,,,"Good Shirt - the best cotton shirt you will ever own, now in many colours",,,,kg,,active
+good-shirt,,,,,,,,,L,,,,,SHIRT-L,0,shopify,lots,deny,manual,"Rs 2,500",,TRUE,TRUE,,,,,,,,,,kg,,
+good-shirt,,,,,,,,,M,,,,,SHIRT-M2,0,shopify,,deny,manual,2500,,TRUE,TRUE,,,,,,,,,,kg,,
+,,,,,,,,,XL,,,,,SHIRT-XL,0,shopify,,deny,manual,2600,,TRUE,TRUE,,,,,,,,,,kg,,
+lost-variant,,,,,,,,,Red,,,,,SHIRT-M,0,shopify,,deny,manual,-100,,TRUE,TRUE,,,,,,,,,,kg,,
+cap,Cap,,Asim Apparel,,,,yes,Title,Default Title,,,,,CAP-1,0,shopify,,deny,manual,999,abc,TRUE,TRUE,,cap.jpg,,Cap,,,xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx,,,kg,,live
+good-shirt,,,,,,,,,S,,,,,SHIRT-S,0,shopify,,deny,manual,2400,,TRUE,TRUE,,,,,,,,,,kg,,
