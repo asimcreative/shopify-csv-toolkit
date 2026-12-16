@@ -1,6 +1,6 @@
 {
   "name": "shopify-csv-toolkit",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Validate, reprice, summarise and split Shopify product CSV exports from the command line or from Node.js.",
   "type": "module",
   "main": "src/index.js",

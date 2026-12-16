@@ -6,7 +6,6 @@ store-wide price change without opening a spreadsheet.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Node.js 20+](https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white)
-![Tests: node --test](https://img.shields.io/badge/tests-node%20--test-brightgreen)
 ![Dependencies: 2](https://img.shields.io/badge/dependencies-2-informational)
 
 Running several Shopify stores means the same CSV chores over and over:
@@ -15,6 +14,8 @@ needs 15% off one vendor's products with prices ending in 9, a 40 MB export
 has to go into another store in pieces. Spreadsheet apps are bad at all of
 this: they mangle multi-line `Body (HTML)` cells, strip leading zeros from
 barcodes and make it easy to sort variant rows away from their product.
+
+Run the tests with `npm test`.
 
 This toolkit treats the CSV as data, not as a spreadsheet:
 
@@ -57,16 +58,20 @@ This toolkit treats the CSV as data, not as a spreadsheet:
 
 ## Install
 
-Requires Node.js 20 or newer.
+Requires Node.js 20 or newer. Not on npm yet, so npm installs it straight
+from GitHub.
 
 ```bash
 # run without installing
-npx shopify-csv-toolkit validate products_export.csv
+npx github:asimcreative/shopify-csv-toolkit validate products_export.csv
 
 # or install the commands globally: shopify-csv-toolkit and the shorter shopify-csv
-npm install -g shopify-csv-toolkit
+npm install -g github:asimcreative/shopify-csv-toolkit
 shopify-csv validate products_export.csv
 ```
+
+Add a tag to pin a release, for example
+`npm install -g github:asimcreative/shopify-csv-toolkit#v1.0.1`.
 
 From a clone:
 
@@ -411,6 +416,8 @@ shopify-csv validate import.csv --json | jq -r '(.errors + .warnings)[] | [.row,
 ```
 
 ## Library use
+
+Add it to a project with `npm install github:asimcreative/shopify-csv-toolkit`, then:
 
 ```js
 import { ProductCsv, validate, updatePrices, computeStats, splitCsv } from 'shopify-csv-toolkit';
