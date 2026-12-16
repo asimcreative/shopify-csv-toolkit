@@ -1,0 +1,3 @@
+* text=auto eol=lf
+# CSV fixtures keep their exact bytes (CRLF, BOM)
+test/fixtures/*.csv -text
