@@ -4,6 +4,21 @@ All notable changes to this project are documented in this file. The format
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the
 project uses [Semantic Versioning](https://semver.org/).
 
+## 1.0.1 - 2026-12-16
+
+### Fixed
+
+- README install commands used `npx shopify-csv-toolkit` and
+  `npm install -g shopify-csv-toolkit`, which fail because the package is not
+  on npm. They now install from GitHub
+  (`npx github:asimcreative/shopify-csv-toolkit`,
+  `npm install -g github:asimcreative/shopify-csv-toolkit`), and the library
+  section shows `npm install github:asimcreative/shopify-csv-toolkit`.
+
+### Changed
+
+- Replaced the static "tests" badge with a plain line on how to run the tests.
+
 ## 1.0.0 - 2026-12-16
 
 First public release.
