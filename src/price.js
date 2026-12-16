@@ -109,7 +109,7 @@ export function updatePrices(csv, opts) {
     }
 
     const compareAfter = toCents(newCompare);
-    if (compareAfter !== null && newCompare !== '' && compareAfter < newCents) summary.compareBelowPrice += 1;
+    if (compareAfter !== null && compareAfter <= newCents) summary.compareBelowPrice += 1;
 
     if (newRaw === out.raw(row, C.price).trim() && newCompare === compareRaw) {
       summary.variantsUnchanged += 1;
