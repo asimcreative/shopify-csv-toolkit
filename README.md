@@ -1,12 +1,16 @@
-# shopify-csv-toolkit
+# Shopify CSV Toolkit: validate, bulk-edit prices and split Shopify product CSV files
 
-**Validate, reprice, summarise and split Shopify product CSV exports from the command line. Catch import problems before Shopify does, and run a store-wide price change without opening a spreadsheet.**
+Shopify CSV Toolkit is a free, open-source Node.js command-line tool for Shopify store owners and developers that validates, reprices, summarises and splits Shopify product CSV exports. Catch import problems before Shopify does, and run a store-wide price change without opening a spreadsheet. Built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
 
-[![CI](https://github.com/asimcreative/shopify-csv-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/shopify-csv-toolkit/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-![Node.js 20+](https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white)
-![Dependencies: 2](https://img.shields.io/badge/dependencies-2-informational)
+```bash
+npx github:asimcreative/shopify-csv-toolkit validate products_export.csv
+```
+
+[![CI](https://github.com/asimcreative/shopify-csv-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/shopify-csv-toolkit/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) ![Node.js 20+](https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white) ![Dependencies: 2](https://img.shields.io/badge/dependencies-2-informational)
 
 Running several Shopify stores means the same CSV chores over and over: a supplier sends a sheet with `Rs 2,500` in the price column, an Eid sale needs 15% off one vendor's products with prices ending in 9, a 40 MB export has to go into another store in pieces. Spreadsheet apps are bad at all of this: they mangle multi-line `Body (HTML)` cells, strip leading zeros from barcodes and make it easy to sort variant rows away from their product.
+
+## Features
 
 This toolkit treats the CSV as data, not as a spreadsheet:
 
@@ -26,6 +30,7 @@ This toolkit treats the CSV as data, not as a spreadsheet:
 
 ## Contents
 
+- [Features](#features)
 - [Install](#install)
 - [Shopify CSV basics this tool relies on](#shopify-csv-basics-this-tool-relies-on)
 - [validate](#validate)
@@ -38,6 +43,7 @@ This toolkit treats the CSV as data, not as a spreadsheet:
 - [Library use](#library-use)
 - [Troubleshooting](#troubleshooting)
 - [Development](#development)
+- [FAQ](#faq)
 - [License](#license)
 
 ## Install
@@ -398,6 +404,32 @@ npm test
 ```
 
 Tests use the built-in `node --test` runner and fixture CSVs in `test/fixtures/` (a clean export with a BOM, CRLF line endings, multi-line HTML, variants and image rows, and a file with deliberate problems).
+
+## FAQ
+
+### Is Shopify CSV Toolkit free?
+
+Yes. It is open source under the MIT licence and free for personal and commercial use.
+
+### How do I check a Shopify product CSV for errors before importing it?
+
+Run `shopify-csv validate products.csv`. It reports missing handles, orphan variant rows, duplicate SKUs, prices that are not plain numbers, missing image alt text and long SEO fields, each with the spreadsheet row number. Add `--json` for machine-readable output.
+
+### Can I bulk change Shopify prices by a percentage without Excel?
+
+Yes. `shopify-csv price export.csv --decrease 15% --round-to 9 --out sale.csv` changes variant prices in the CSV, with optional rounding (`9`, `99`, `.99`, `whole`), filters by vendor, type, tag, status, handle or SKU, and `--keep-compare` to show the old price as the compare-at price. Re-import the written file in Shopify.
+
+### Will it break my HTML descriptions, barcodes or extra columns?
+
+No. Cells stay text, so leading zeros in barcodes and SKUs are kept, multi-line `Body (HTML)` cells survive, and the BOM, line endings, column order and unknown columns (metafields, app columns) are written back unchanged.
+
+### How do I split a large Shopify product CSV into smaller files?
+
+Use `shopify-csv split export.csv --rows 500` or `--max-size 10MB`. All rows of one product always stay in the same part, and every part gets the full header.
+
+### Does it connect to my Shopify store?
+
+No. It only reads and writes CSV files on your computer; it does not use the Shopify API or need store credentials. You export and import the CSV in the Shopify admin as usual.
 
 ## License
 
