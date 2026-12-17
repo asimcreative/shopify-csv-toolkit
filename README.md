@@ -4,6 +4,7 @@
 the command line. Catch import problems before Shopify does, and run a
 store-wide price change without opening a spreadsheet.**
 
+[![CI](https://github.com/asimcreative/shopify-csv-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/shopify-csv-toolkit/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Node.js 20+](https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white)
 ![Dependencies: 2](https://img.shields.io/badge/dependencies-2-informational)
@@ -14,8 +15,6 @@ needs 15% off one vendor's products with prices ending in 9, a 40 MB export
 has to go into another store in pieces. Spreadsheet apps are bad at all of
 this: they mangle multi-line `Body (HTML)` cells, strip leading zeros from
 barcodes and make it easy to sort variant rows away from their product.
-
-Run the tests with `npm test`.
 
 This toolkit treats the CSV as data, not as a spreadsheet:
 
@@ -71,7 +70,7 @@ shopify-csv validate products_export.csv
 ```
 
 Add a tag to pin a release, for example
-`npm install -g github:asimcreative/shopify-csv-toolkit#v1.0.1`.
+`npm install -g github:asimcreative/shopify-csv-toolkit#v1.0.2`.
 
 From a clone:
 
