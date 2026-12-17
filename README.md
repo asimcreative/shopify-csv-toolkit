@@ -1,20 +1,16 @@
-# shopify-csv-toolkit
+# Shopify CSV Toolkit: validate, bulk-edit prices and split Shopify product CSV files
 
-**Validate, reprice, summarise and split Shopify product CSV exports from
-the command line. Catch import problems before Shopify does, and run a
-store-wide price change without opening a spreadsheet.**
+Shopify CSV Toolkit is a free, open-source Node.js command-line tool for Shopify store owners and developers that validates, reprices, summarises and splits Shopify product CSV exports. Catch import problems before Shopify does, and run a store-wide price change without opening a spreadsheet. Built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
 
-[![CI](https://github.com/asimcreative/shopify-csv-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/shopify-csv-toolkit/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-![Node.js 20+](https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white)
-![Dependencies: 2](https://img.shields.io/badge/dependencies-2-informational)
+```bash
+npx github:asimcreative/shopify-csv-toolkit validate products_export.csv
+```
 
-Running several Shopify stores means the same CSV chores over and over:
-a supplier sends a sheet with `Rs 2,500` in the price column, an Eid sale
-needs 15% off one vendor's products with prices ending in 9, a 40 MB export
-has to go into another store in pieces. Spreadsheet apps are bad at all of
-this: they mangle multi-line `Body (HTML)` cells, strip leading zeros from
-barcodes and make it easy to sort variant rows away from their product.
+[![CI](https://github.com/asimcreative/shopify-csv-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/shopify-csv-toolkit/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) ![Node.js 20+](https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white) ![Dependencies: 2](https://img.shields.io/badge/dependencies-2-informational)
+
+Running several Shopify stores means the same CSV chores over and over: a supplier sends a sheet with `Rs 2,500` in the price column, an Eid sale needs 15% off one vendor's products with prices ending in 9, a 40 MB export has to go into another store in pieces. Spreadsheet apps are bad at all of this: they mangle multi-line `Body (HTML)` cells, strip leading zeros from barcodes and make it easy to sort variant rows away from their product.
+
+## Features
 
 This toolkit treats the CSV as data, not as a spreadsheet:
 
@@ -25,15 +21,8 @@ This toolkit treats the CSV as data, not as a spreadsheet:
 | `stats`    | Products, variants, vendors, types, status, out-of-stock variants, price range.                       |
 | `split`    | Cuts a big file into parts by row count or file size, never separating a product's rows.             |
 
-- **Round-trip safe**: RFC 4180 parsing and writing with
-  [csv-parse](https://csv.js.org/parse/) / [csv-stringify](https://csv.js.org/stringify/).
-  Multi-line HTML, quotes and commas survive; the UTF-8 BOM, line endings
-  (CRLF or LF), column order and **unknown columns** (metafields, Google
-  Shopping columns, app columns) are kept exactly. Re-writing an untouched
-  file gives back the same data, and for minimally quoted files (like the
-  fixtures here) the same bytes.
-- **Everything stays text**: `00123` stays `00123`, barcodes are not turned
-  into `1.23E+12`.
+- **Round-trip safe**: RFC 4180 parsing and writing with [csv-parse](https://csv.js.org/parse/) / [csv-stringify](https://csv.js.org/stringify/). Multi-line HTML, quotes and commas survive; the UTF-8 BOM, line endings (CRLF or LF), column order and **unknown columns** (metafields, Google Shopping columns, app columns) are kept exactly. Re-writing an untouched file gives back the same data, and for minimally quoted files (like the fixtures here) the same bytes.
+- **Everything stays text**: `00123` stays `00123`, barcodes are not turned into `1.23E+12`.
 - **Money in integer cents**: no `2199.0000000002`.
 - **Usable as a library** from Node.js.
 
@@ -41,6 +30,7 @@ This toolkit treats the CSV as data, not as a spreadsheet:
 
 ## Contents
 
+- [Features](#features)
 - [Install](#install)
 - [Shopify CSV basics this tool relies on](#shopify-csv-basics-this-tool-relies-on)
 - [validate](#validate)
@@ -53,12 +43,12 @@ This toolkit treats the CSV as data, not as a spreadsheet:
 - [Library use](#library-use)
 - [Troubleshooting](#troubleshooting)
 - [Development](#development)
+- [FAQ](#faq)
 - [License](#license)
 
 ## Install
 
-Requires Node.js 20 or newer. Not on npm yet, so npm installs it straight
-from GitHub.
+Requires Node.js 20 or newer. Not on npm yet, so npm installs it straight from GitHub.
 
 ```bash
 # run without installing
@@ -69,8 +59,7 @@ npm install -g github:asimcreative/shopify-csv-toolkit
 shopify-csv validate products_export.csv
 ```
 
-Add a tag to pin a release, for example
-`npm install -g github:asimcreative/shopify-csv-toolkit#v1.0.2`.
+Add a tag to pin a release, for example `npm install -g github:asimcreative/shopify-csv-toolkit#v1.0.2`.
 
 From a clone:
 
@@ -83,25 +72,11 @@ node bin/cli.js stats products_export.csv
 
 ## Shopify CSV basics this tool relies on
 
-In a Shopify product CSV, all rows with the same **Handle** belong to one
-product. The first row of a handle carries the product details (Title, Body
-(HTML), Vendor, Type, Tags, ...) and usually the first variant. Further rows
-with the same handle add more variants (Option values, Variant SKU, Variant
-Price, ...) or more images (only Image Src / Image Position / Image Alt Text
-filled in).
+In a Shopify product CSV, all rows with the same **Handle** belong to one product. The first row of a handle carries the product details (Title, Body (HTML), Vendor, Type, Tags, ...) and usually the first variant. Further rows with the same handle add more variants (Option values, Variant SKU, Variant Price, ...) or more images (only Image Src / Image Position / Image Alt Text filled in).
 
-The toolkit reads these columns by their header name: `Handle`, `Title`,
-`Vendor`, `Type`, `Tags`, `Status`, `Published`, `Option1/2/3 Value`,
-`Variant SKU`, `Variant Price`, `Variant Compare At Price`,
-`Variant Inventory Tracker`, `Variant Inventory Qty`, `Variant Requires
-Shipping`, `Variant Taxable`, `Gift Card`, `Image Src`, `Image Alt Text`,
-`SEO Title`, `SEO Description`. Only `Handle` is required; checks that need a
-missing column are skipped. Header matching ignores case and surrounding
-spaces. Every other column is passed through untouched.
+The toolkit reads these columns by their header name: `Handle`, `Title`, `Vendor`, `Type`, `Tags`, `Status`, `Published`, `Option1/2/3 Value`, `Variant SKU`, `Variant Price`, `Variant Compare At Price`, `Variant Inventory Tracker`, `Variant Inventory Qty`, `Variant Requires Shipping`, `Variant Taxable`, `Gift Card`, `Image Src`, `Image Alt Text`, `SEO Title`, `SEO Description`. Only `Handle` is required; checks that need a missing column are skipped. Header matching ignores case and surrounding spaces. Every other column is passed through untouched.
 
-**Row numbers** in all reports are spreadsheet rows: the header is row 1 and
-the first product is row 2, so they match what you see in Excel, Numbers or
-Google Sheets even when cells contain line breaks.
+**Row numbers** in all reports are spreadsheet rows: the header is row 1 and the first product is row 2, so they match what you see in Excel, Numbers or Google Sheets even when cells contain line breaks.
 
 ## validate
 
@@ -136,8 +111,7 @@ import.csv
   FAILED: 6 errors, 10 warnings
 ```
 
-The handle in brackets is the product the row belongs to (for a row with an
-empty Handle, the product above it).
+The handle in brackets is the product the row belongs to (for a row with an empty Handle, the product above it).
 
 ### Checks
 
@@ -163,12 +137,9 @@ empty Handle, the product above it).
 | Status not `active`, `draft` or `archived`                     | warning | `status-unknown`         |
 | Duplicate or empty header; more cells than headers on a row    | warning | `duplicate-header`, `empty-header`, `extra-cells` |
 
-SEO lengths are counted in characters, not bytes, so Urdu, Arabic and emoji
-are measured the way a person counts them.
+SEO lengths are counted in characters, not bytes, so Urdu, Arabic and emoji are measured the way a person counts them.
 
-`--json` prints `{ file, ok, errors[], warnings[], summary }`; every issue has
-`row`, `column`, `handle`, `code` and `message`, which makes it easy to feed
-into a script or a spreadsheet.
+`--json` prints `{ file, ok, errors[], warnings[], summary }`; every issue has `row`, `column`, `handle`, `code` and `message`, which makes it easy to feed into a script or a spreadsheet.
 
 ## price
 
@@ -193,18 +164,11 @@ shopify-csv price products_export.csv --decrease 15% --round-to 9 \
 
 ### What changes and what does not
 
-- Only the `Variant Price` cell (and `Variant Compare At Price` with
-  `--keep-compare` / `--scale-compare`) of **rows that already have a
-  numeric price** is changed. Image-only rows and any other row with an empty
-  price cell are written back exactly as they were.
-- Every other cell, the header, column order, BOM and line endings are
-  preserved. The input file is never modified: `--out` must be a different
-  file.
+- Only the `Variant Price` cell (and `Variant Compare At Price` with `--keep-compare` / `--scale-compare`) of **rows that already have a numeric price** is changed. Image-only rows and any other row with an empty price cell are written back exactly as they were.
+- Every other cell, the header, column order, BOM and line endings are preserved. The input file is never modified: `--out` must be a different file.
 - A price of `0` (free gift, sample) stays `0` for `--increase`/`--decrease`.
-- A price that is not a plain number is skipped and listed; run `validate`
-  first.
-- The written price keeps the style of the original: `1999.00` stays
-  two-decimal, `3450` stays whole unless cents appear.
+- A price that is not a plain number is skipped and listed; run `validate` first.
+- The written price keeps the style of the original: `1999.00` stays two-decimal, `3450` stays whole unless cents appear.
 
 ### Adjustments
 
@@ -226,10 +190,7 @@ Exactly one of them is required.
 | `.99`   | x.99                       | 21.34 -> 21.99           | 18.05 -> 17.99             |
 | `whole` | whole number               | 2198.10 -> 2199          | 1899.95 -> 1899            |
 
-Rounding follows the direction of the change: **up** for `--increase` and
-`--set`, **down** for `--decrease`. So an increase is never smaller than you
-asked for and a discount is never smaller than you advertised. Prices already
-on the grid stay put (1999 with `--round-to 9` stays 1999).
+Rounding follows the direction of the change: **up** for `--increase` and `--set`, **down** for `--decrease`. So an increase is never smaller than you asked for and a discount is never smaller than you advertised. Prices already on the grid stay put (1999 with `--round-to 9` stays 1999).
 
 ### Filters (`--filter`)
 
@@ -242,25 +203,16 @@ on the grid stay put (1999 with `--round-to 9` stays 1999).
 | `handle` | Handle                                        | `--filter handle=classic-tee` |
 | `sku`    | Variant SKU of the row                        | `--filter sku=TEE-BLK-M`   |
 
-- Matching is exact and case-insensitive. `tag=gift` does not match a
-  `gift card` tag.
+- Matching is exact and case-insensitive. `tag=gift` does not match a `gift card` tag.
 - Use `!=` to exclude: `--filter "tag!=no-discount"`.
 - Repeat `--filter` to combine conditions (all must match).
-- Vendor, Type, Tags and Status normally appear only on a product's first
-  row; variant rows inherit them, so `--filter vendor=X` reprices all of that
-  product's variants.
+- Vendor, Type, Tags and Status normally appear only on a product's first row; variant rows inherit them, so `--filter vendor=X` reprices all of that product's variants.
 
 ### Compare-at price
 
-- `--keep-compare`: on a price **drop**, Compare At Price becomes the old
-  price, so the product shows as on sale. If the variant already had a higher
-  compare-at price, that one is kept. Ignored for variants whose price did
-  not go down.
-- `--scale-compare`: applies the same change and rounding to existing
-  compare-at prices (useful for store-wide increases). Empty compare-at cells
-  stay empty.
-- Without either option compare-at prices are left alone, and you get a
-  warning if some end up at or below the new price.
+- `--keep-compare`: on a price **drop**, Compare At Price becomes the old price, so the product shows as on sale. If the variant already had a higher compare-at price, that one is kept. Ignored for variants whose price did not go down.
+- `--scale-compare`: applies the same change and rounding to existing compare-at prices (useful for store-wide increases). Empty compare-at cells stay empty.
+- Without either option compare-at prices are left alone, and you get a warning if some end up at or below the new price.
 
 ## stats
 
@@ -285,14 +237,9 @@ shopify-csv stats products_export.csv
   Average / median price        2205.11 / 1999.00
 ```
 
-- **Products** are distinct handles; **variants** are rows with a price, SKU
-  or Option1 value.
-- **Out of stock** counts variants whose inventory is tracked (non-empty
-  `Variant Inventory Tracker`) with `Variant Inventory Qty` of 0 or less.
-  Untracked variants (gift cards, made-to-order) are not counted. If the file
-  has no quantity column, it shows `n/a`.
-- `--json` adds the full lists, including every out-of-stock variant with its
-  row and SKU.
+- **Products** are distinct handles; **variants** are rows with a price, SKU or Option1 value.
+- **Out of stock** counts variants whose inventory is tracked (non-empty `Variant Inventory Tracker`) with `Variant Inventory Qty` of 0 or less. Untracked variants (gift cards, made-to-order) are not counted. If the file has no quantity column, it shows `n/a`.
+- `--json` adds the full lists, including every out-of-stock variant with its row and SKU.
 
 ## split
 
@@ -310,18 +257,11 @@ shopify-csv split products_export.csv --rows 4 --out-dir parts
 ```
 
 - `--rows <n>`: at most `n` data rows per file (the header is not counted).
-- `--max-size <size>`: at most this many bytes per file, e.g. `14MB`,
-  `900KB`. Can be combined with `--rows`.
-- All rows of a product always end up in the same file. If a product's rows
-  are scattered through the file, they are gathered together (in their
-  original relative order) in the part where the product first appears.
-- A single product larger than the limit gets a file of its own and a
-  warning, because splitting it would break the import.
-- Every part gets the full header, the BOM (if the input had one) and the
-  same line endings. Parts are numbered `-part-1`, `-part-2`, ... (zero
-  padded when there are 10 or more).
-- Concatenating the parts' rows gives back the original rows (this is what
-  the tests check).
+- `--max-size <size>`: at most this many bytes per file, e.g. `14MB`, `900KB`. Can be combined with `--rows`.
+- All rows of a product always end up in the same file. If a product's rows are scattered through the file, they are gathered together (in their original relative order) in the part where the product first appears.
+- A single product larger than the limit gets a file of its own and a warning, because splitting it would break the import.
+- Every part gets the full header, the BOM (if the input had one) and the same line endings. Parts are numbered `-part-1`, `-part-2`, ... (zero padded when there are 10 or more).
+- Concatenating the parts' rows gives back the original rows (this is what the tests check).
 
 ## Options reference
 
@@ -371,8 +311,7 @@ shopify-csv price products_export.csv --decrease 20% --round-to 99 --filter "ven
 shopify-csv price products_export.csv --decrease 20% --round-to 99 --filter "vendor=Clay Works" --keep-compare --out eid-sale.csv
 ```
 
-**End the sale**: re-import the original export you kept. (Or set prices
-back with `--set` per product if you no longer have it.)
+**End the sale**: re-import the original export you kept. (Or set prices back with `--set` per product if you no longer have it.)
 
 **Store-wide increase that keeps the sale badges consistent:**
 
@@ -392,8 +331,7 @@ shopify-csv price products_export.csv --decrease 10% --filter "tag!=no-discount"
 shopify-csv price products_export.csv --increase 5% --round-to .99 --out usd.csv
 ```
 
-**Split a big export for a migration** into parts that stay under a size
-you choose (check Shopify's current import limit in its help centre):
+**Split a big export for a migration** into parts that stay under a size you choose (check Shopify's current import limit in its help centre):
 
 ```bash
 shopify-csv split full_export.csv --max-size 10MB --out-dir import-parts
@@ -440,45 +378,23 @@ const { chunks } = splitCsv(csv, { rows: 500 });
 for (const [i, part] of chunks.entries()) await part.toFile(`part-${i + 1}.csv`);
 ```
 
-Lower-level helpers are exported too: `parseCsv` / `stringifyCsv`
-(round-trip safe CSV), `toCents` / `formatCents` / `roundCents` (money), and
-`parseFilter` / `buildRowMatcher`. `ProductCsv#get(row, 'Column Name')` and
-`#set(...)` address cells by header name.
+Lower-level helpers are exported too: `parseCsv` / `stringifyCsv` (round-trip safe CSV), `toCents` / `formatCents` / `roundCents` (money), and `parseFilter` / `buildRowMatcher`. `ProductCsv#get(row, 'Column Name')` and `#set(...)` address cells by header name.
 
 ## Troubleshooting
 
-**`Error: ... is UTF-16 encoded. Save it as "CSV UTF-8"`.** Excel's
-"Unicode Text" and some "CSV" save options produce UTF-16. In Excel choose
-*File > Save As > CSV UTF-8 (Comma delimited)*. Google Sheets downloads are
-already UTF-8.
+**`Error: ... is UTF-16 encoded. Save it as "CSV UTF-8"`.** Excel's "Unicode Text" and some "CSV" save options produce UTF-16. In Excel choose *File > Save As > CSV UTF-8 (Comma delimited)*. Google Sheets downloads are already UTF-8.
 
-**`Error: Invalid CSV: Quote Not Closed ... (near line N)`.** A cell starts
-with a quote that is never closed, usually from a hand edit of the HTML
-column. Open the file in a text editor at that line. Line numbers here are
-physical file lines, not spreadsheet rows.
+**`Error: Invalid CSV: Quote Not Closed ... (near line N)`.** A cell starts with a quote that is never closed, usually from a hand edit of the HTML column. Open the file in a text editor at that line. Line numbers here are physical file lines, not spreadsheet rows.
 
-**Prices like `Rs 2,500` or `$19.99` are reported as errors.** Shopify's CSV
-expects plain numbers. Remove currency symbols and thousands separators
-(a find-and-replace in the price column is enough).
+**Prices like `Rs 2,500` or `$19.99` are reported as errors.** Shopify's CSV expects plain numbers. Remove currency symbols and thousands separators (a find-and-replace in the price column is enough).
 
-**Barcodes or SKUs lost their leading zeros.** That happened in a
-spreadsheet app before the file got here. This toolkit never converts cells
-to numbers. Re-export from Shopify and use `price` instead of editing in
-Excel.
+**Barcodes or SKUs lost their leading zeros.** That happened in a spreadsheet app before the file got here. This toolkit never converts cells to numbers. Re-export from Shopify and use `price` instead of editing in Excel.
 
-**`orphan-rows` error on rows that look fine.** The first row of each handle
-must carry the Title. This happens when rows were sorted by a column other
-than Handle, or when a filter in a spreadsheet hid the product row before
-copying. Re-sort by Handle (keeping the original order within each handle),
-or start again from the export.
+**`orphan-rows` error on rows that look fine.** The first row of each handle must carry the Title. This happens when rows were sorted by a column other than Handle, or when a filter in a spreadsheet hid the product row before copying. Re-sort by Handle (keeping the original order within each handle), or start again from the export.
 
-**`price` says "N rows without a price left as-is".** Those are image-only
-rows (extra product images). They are supposed to have an empty price and
-are left alone on purpose.
+**`price` says "N rows without a price left as-is".** Those are image-only rows (extra product images). They are supposed to have an empty price and are left alone on purpose.
 
-**My filter matched nothing.** Filters compare whole values: `vendor=Clay`
-does not match `Clay Works`, and `tag=gift` does not match `gift card`. Run
-`stats` to see the exact vendor and type names.
+**My filter matched nothing.** Filters compare whole values: `vendor=Clay` does not match `Clay Works`, and `tag=gift` does not match `gift card`. Run `stats` to see the exact vendor and type names.
 
 ## Development
 
@@ -487,11 +403,34 @@ npm install
 npm test
 ```
 
-Tests use the built-in `node --test` runner and fixture CSVs in
-`test/fixtures/` (a clean export with a BOM, CRLF line endings, multi-line
-HTML, variants and image rows, and a file with deliberate problems).
+Tests use the built-in `node --test` runner and fixture CSVs in `test/fixtures/` (a clean export with a BOM, CRLF line endings, multi-line HTML, variants and image rows, and a file with deliberate problems).
+
+## FAQ
+
+### Is Shopify CSV Toolkit free?
+
+Yes. It is open source under the MIT licence and free for personal and commercial use.
+
+### How do I check a Shopify product CSV for errors before importing it?
+
+Run `shopify-csv validate products.csv`. It reports missing handles, orphan variant rows, duplicate SKUs, prices that are not plain numbers, missing image alt text and long SEO fields, each with the spreadsheet row number. Add `--json` for machine-readable output.
+
+### Can I bulk change Shopify prices by a percentage without Excel?
+
+Yes. `shopify-csv price export.csv --decrease 15% --round-to 9 --out sale.csv` changes variant prices in the CSV, with optional rounding (`9`, `99`, `.99`, `whole`), filters by vendor, type, tag, status, handle or SKU, and `--keep-compare` to show the old price as the compare-at price. Re-import the written file in Shopify.
+
+### Will it break my HTML descriptions, barcodes or extra columns?
+
+No. Cells stay text, so leading zeros in barcodes and SKUs are kept, multi-line `Body (HTML)` cells survive, and the BOM, line endings, column order and unknown columns (metafields, app columns) are written back unchanged.
+
+### How do I split a large Shopify product CSV into smaller files?
+
+Use `shopify-csv split export.csv --rows 500` or `--max-size 10MB`. All rows of one product always stay in the same part, and every part gets the full header.
+
+### Does it connect to my Shopify store?
+
+No. It only reads and writes CSV files on your computer; it does not use the Shopify API or need store credentials. You export and import the CSV in the Shopify admin as usual.
 
 ## License
 
-[MIT](LICENSE) © 2026 Muhammad Asim Saleem. Built by
-[Muhammad Asim Saleem](https://www.asimsaleem.dev).
+[MIT](LICENSE) © 2026 Muhammad Asim Saleem. Built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
