@@ -167,6 +167,7 @@ shopify-csv price products_export.csv --decrease 15% --round-to 9 \
 - Only the `Variant Price` cell (and `Variant Compare At Price` with `--keep-compare` / `--scale-compare`) of **rows that already have a numeric price** is changed. Image-only rows and any other row with an empty price cell are written back exactly as they were.
 - Every other cell, the header, column order, BOM and line endings are preserved. The input file is never modified: `--out` must be a different file.
 - A price of `0` (free gift, sample) stays `0` for `--increase`/`--decrease`.
+- A fixed `--decrease` larger than a price takes that price to `0` (never below), and the summary warns how many variants became free.
 - A price that is not a plain number is skipped and listed; run `validate` first.
 - The written price keeps the style of the original: `1999.00` stays two-decimal, `3450` stays whole unless cents appear.
 

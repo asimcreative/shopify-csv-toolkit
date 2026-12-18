@@ -97,6 +97,15 @@ test('price --dry-run writes nothing; --json is parseable', async (t) => {
   assert.deepEqual(await readdir(dir), []);
 });
 
+test('price warns when a decrease drops variants to 0', async (t) => {
+  const dir = await tempDir(t);
+  const file = path.join(dir, 'in.csv');
+  await writeFile(file, 'Handle,Title,Variant Price\npin,Pin,120\ncap,Cap,900\n');
+  const res = await cli(['price', file, '--decrease', '150', '--dry-run']);
+  assert.equal(res.code, 0);
+  assert.match(res.stdout, /Warning: 1 variant dropped to a price of 0 because the decrease was larger than the price/);
+});
+
 test('price usage errors exit 2', async () => {
   const file = fixture('products.csv');
   for (const args of [

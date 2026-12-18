@@ -62,6 +62,7 @@ export function updatePrices(csv, opts) {
     compareScaled: 0,
     compareNotSet: 0,
     compareBelowPrice: 0,
+    droppedToZero: 0,
   };
   const skipped = [];
 
@@ -87,6 +88,8 @@ export function updatePrices(csv, opts) {
     }
 
     const newCents = adjust(oldCents);
+    // A fixed --decrease larger than the price clamps it to 0: the variant becomes free.
+    if (newCents === 0 && kind !== 'set') summary.droppedToZero += 1;
     const newRaw = formatCents(newCents, oldRaw);
     const compareRaw = out.get(row, C.compareAtPrice);
     let newCompare = compareRaw;
