@@ -130,6 +130,16 @@ test('zero prices stay zero and invalid prices are skipped and listed', () => {
   assert.deepEqual(skipped, [{ row: 3, handle: 'bad', price: 'Rs 50', reason: 'not a valid price' }]);
 });
 
+test('a fixed decrease larger than the price clamps to 0 and is counted', () => {
+  const csv = new ProductCsv(
+    parseCsv(csvText([['Handle', 'Title', 'Variant Price'], ['pin', 'Pin', '120'], ['cap', 'Cap', '900'], ['free', 'Free', '0']])),
+  );
+  const { csv: out, summary } = updatePrices(csv, { decrease: '150' });
+  assert.deepEqual(pricesByRow(out), ['0', '750', '0']);
+  assert.equal(summary.droppedToZero, 1, 'only the pin; the free item was already 0');
+  assert.equal(updatePrices(csv, { set: '0' }).summary.droppedToZero, 0, '--set 0 is deliberate');
+});
+
 test('rejects invalid option combinations', async () => {
   const src = await load();
   assert.throws(() => updatePrices(src, {}), /exactly one/);

@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Added
+
+- `price` now warns when a fixed `--decrease` is larger than a variant's price and takes it to 0, and reports the count as `droppedToZero` in the `--json` summary. Before, those variants became free without any notice.
+
 ## 1.0.2 - 2026-12-17
 
 ### Fixed

@@ -216,6 +216,9 @@ async function cmdPrice(file, o) {
   if (s.compareBelowPrice) {
     out(`  Warning: ${plural(s.compareBelowPrice, 'variant')} now ${s.compareBelowPrice === 1 ? 'has' : 'have'} a compare-at price at or below the new price (see --scale-compare)`);
   }
+  if (s.droppedToZero) {
+    out(`  Warning: ${plural(s.droppedToZero, 'variant')} dropped to a price of 0 because the decrease was larger than the price`);
+  }
   out(o['dry-run'] ? '  Dry run: nothing written' : `  Written: ${o.out}`);
   return EXIT.OK;
 }
