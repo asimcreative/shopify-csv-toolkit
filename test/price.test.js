@@ -150,5 +150,5 @@ test('rejects invalid option combinations', async () => {
   assert.throws(() => updatePrices(src, { increase: '1%', filters: ['colour=red'] }), /Unknown filter key/);
   assert.throws(() => updatePrices(src, { increase: '1%', filters: ['vendor'] }), /Invalid filter/);
   const noPrice = new ProductCsv(parseCsv('Handle,Title\na,A\n'));
-  assert.throws(() => updatePrices(noPrice, { increase: '1%' }), /No "Variant Price" column/);
+  assert.throws(() => updatePrices(noPrice, { increase: '1%' }), /No "Variant Price" or "Price" column/);
 });

@@ -2,7 +2,8 @@ import { readCsvFile, stringifyCsv, writeCsvFile } from './csv.js';
 
 /**
  * Column headers from Shopify's product CSV format that this toolkit reads.
- * Any other column is carried through untouched.
+ * Any other column is carried through untouched. These are the older names,
+ * which are also used in code; NEW_NAMES has the ones Shopify uses now.
  */
 export const COLUMNS = Object.freeze({
   handle: 'Handle',
@@ -41,6 +42,31 @@ export const COLUMNS = Object.freeze({
   status: 'Status',
 });
 
+/**
+ * Headers that Shopify renamed: older name => current name. Shopify imports
+ * both, and so does this toolkit.
+ * https://help.shopify.com/en/manual/products/import-export/using-csv
+ */
+export const NEW_NAMES = Object.freeze({
+  [COLUMNS.handle]: 'URL handle',
+  [COLUMNS.body]: 'Description',
+  [COLUMNS.published]: 'Published on online store',
+  [COLUMNS.sku]: 'SKU',
+  [COLUMNS.grams]: 'Weight value (grams)',
+  [COLUMNS.inventoryTracker]: 'Inventory tracker',
+  [COLUMNS.inventoryQty]: 'Inventory quantity',
+  [COLUMNS.inventoryPolicy]: 'Continue selling when out of stock',
+  [COLUMNS.fulfillmentService]: 'Fulfillment service',
+  [COLUMNS.price]: 'Price',
+  [COLUMNS.compareAtPrice]: 'Compare-at price',
+  [COLUMNS.requiresShipping]: 'Requires shipping',
+  [COLUMNS.taxable]: 'Charge tax',
+  [COLUMNS.barcode]: 'Barcodes',
+  [COLUMNS.imageSrc]: 'Product image URL',
+  [COLUMNS.variantImage]: 'Variant image URL',
+  [COLUMNS.weightUnit]: 'Weight unit for display',
+});
+
 const normalize = (name) => String(name).trim().toLowerCase();
 
 /**
@@ -61,13 +87,28 @@ export class ProductCsv {
       const key = normalize(h);
       if (!this._index.has(key)) this._index.set(key, i);
     });
+    this._renamed = new Set();
+    for (const [older, current] of Object.entries(NEW_NAMES)) {
+      const i = this._index.get(normalize(current));
+      if (i === undefined || this._index.has(normalize(older))) continue;
+      this._index.set(normalize(older), i);
+      this._renamed.add(older);
+    }
   }
 
   static async fromFile(file) {
     return new ProductCsv(await readCsvFile(file));
   }
 
-  /** Column index for a header name (case and surrounding spaces ignored), or -1. */
+  /** The name this file uses for a column: "Price" or "Variant Price". */
+  label(name) {
+    return this._renamed.has(name) ? NEW_NAMES[name] : name;
+  }
+
+  /**
+   * Column index for a header name (case and surrounding spaces ignored), or
+   * -1. The older name of a renamed column also finds the current one.
+   */
   col(name) {
     return this._index.get(normalize(name)) ?? -1;
   }
