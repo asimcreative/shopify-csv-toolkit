@@ -50,6 +50,27 @@ test('missing Handle column is a single fatal error', () => {
   assert.equal(report.ok, false);
 });
 
+test("warns about Shopify's limits for alt text, tags, images and an empty Status", () => {
+  const header = ['Handle', 'Title', 'Tags', 'Image Src', 'Image Alt Text', 'Status'];
+  const list = (n) => Array.from({ length: n }, (_, i) => `t${i}`).join(', ');
+  const images = (n) => Array.from({ length: n }, (_, i) => ['many', i ? '' : 'Many', '', `https://cdn.example.com/${i}.jpg`, 'x', i ? '' : 'active']);
+  const report = validate(
+    fromRows([
+      header,
+      ['ok', 'OK', list(250), 'https://cdn.example.com/a.jpg', 'x'.repeat(512), 'draft'],
+      ['ok', '', '', '', '', ''], // Status belongs on the first row only
+      ['bad', 'Bad', list(251), 'https://cdn.example.com/b.jpg', 'x'.repeat(513), ''],
+      ...images(251),
+    ]),
+  );
+  assert.deepEqual(report.errors, []);
+  assert.deepEqual(codes(report.warnings), ['4:image-alt-long', '4:status-missing', '4:too-many-tags', '5:too-many-images']);
+  assert.match(report.warnings.at(-1).message, /251 images; Shopify allows 250/);
+
+  // Without the column Shopify imports products as active, so nothing is reported.
+  assert.deepEqual(validate(fromRows([['Handle', 'Title'], ['a', 'A']])).warnings, []);
+});
+
 test('SEO limits are 70 and 320 characters, counted as characters not bytes', () => {
   const urdu = 'ق'.repeat(70); // 140 bytes in UTF-8, 70 characters
   const report = validate(
