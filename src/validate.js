@@ -1,7 +1,8 @@
-import { COLUMNS as C, ProductCsv } from './product-csv.js';
+import { COLUMNS as C, ProductCsv, splitTags } from './product-csv.js';
 import { isPlainNumber, toCents } from './money.js';
 
-export const LIMITS = Object.freeze({ seoTitle: 70, seoDescription: 320 });
+/** Limits from https://help.shopify.com/en/manual/products/import-export/using-csv */
+export const LIMITS = Object.freeze({ seoTitle: 70, seoDescription: 320, imageAlt: 512, images: 250, tags: 250 });
 
 const BOOLEAN_COLUMNS = [C.published, C.requiresShipping, C.taxable, C.giftCard];
 const STATUS_VALUES = new Set(['active', 'draft', 'archived']);
@@ -113,6 +114,10 @@ export function validate(csv) {
       if (csv.has(C.imageAlt) && csv.get(row, C.imageAlt) === '') {
         warn(i, C.imageAlt, 'image-alt-missing', 'Image has no alt text', ctx);
       }
+      const altLength = charLength(csv.get(row, C.imageAlt));
+      if (altLength > LIMITS.imageAlt) {
+        warn(i, C.imageAlt, 'image-alt-long', `Image alt text is ${altLength} characters (over ${LIMITS.imageAlt})`, ctx);
+      }
     }
 
     // SEO
@@ -141,8 +146,21 @@ export function validate(csv) {
   for (const g of groups) {
     if (g.handle === '') continue;
     const first = g.rows[0];
-    if (hasTitle && csv.get(csv.rows[first], C.title) === '') {
+    const orphan = hasTitle && csv.get(csv.rows[first], C.title) === '';
+    if (orphan) {
       error(first, C.title, 'orphan-rows', `No product row for "${g.handle}": its first row has no Title, so these rows have no product to attach to`, g.handle);
+    }
+
+    if (!orphan && csv.has(C.status) && csv.productValue(g, C.status) === '') {
+      warn(first, C.status, 'status-missing', 'Status is empty; when the column is present every product needs active, draft or archived', g.handle);
+    }
+    const tags = splitTags(csv.productValue(g, C.tags)).length;
+    if (tags > LIMITS.tags) {
+      warn(first, C.tags, 'too-many-tags', `Product has ${tags} tags; Shopify allows ${LIMITS.tags}`, g.handle);
+    }
+    const images = new Set(g.rows.map((i) => csv.get(csv.rows[i], C.imageSrc)).filter(Boolean)).size;
+    if (images > LIMITS.images) {
+      warn(first, C.imageSrc, 'too-many-images', `Product has ${images} images; Shopify allows ${LIMITS.images}`, g.handle);
     }
 
     const combos = new Map();

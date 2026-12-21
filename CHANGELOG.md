@@ -8,6 +8,7 @@ All notable changes to this project are documented in this file. The format foll
 
 - `price` now warns when a fixed `--decrease` is larger than a variant's price and takes it to 0, and reports the count as `droppedToZero` in the `--json` summary. Before, those variants became free without any notice.
 - The column names of Shopify's current product CSV (`URL handle`, `SKU`, `Price`, `Compare-at price`, `Inventory quantity`, `Product image URL` and others) work in every command, next to the older ones. Before, `validate` rejected such a file with "No Handle column" and `price` stopped with "No Variant Price column". The header is written back as it was, and issues name the column as it appears in the file.
+- `validate` warns about more of [Shopify's documented rules](https://help.shopify.com/en/manual/products/import-export/using-csv): an empty Status when the column is present, image alt text over 512 characters, and more than 250 images or 250 tags on one product.
 
 ## 1.0.2 - 2026-12-17
 

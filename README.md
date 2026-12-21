@@ -135,6 +135,8 @@ The handle in brackets is the product the row belongs to (for a row with an empt
 | Variant Inventory Qty not a whole number                       | warning | `qty-not-integer`        |
 | Published / Requires Shipping / Taxable / Gift Card not TRUE or FALSE | warning | `not-boolean`     |
 | Status not `active`, `draft` or `archived`                     | warning | `status-unknown`         |
+| Status column present but empty for a product                  | warning | `status-missing`         |
+| Image alt text over 512 characters; more than 250 images or 250 tags on a product | warning | `image-alt-long`, `too-many-images`, `too-many-tags` |
 | Duplicate or empty header; more cells than headers on a row    | warning | `duplicate-header`, `empty-header`, `extra-cells` |
 
 SEO lengths are counted in characters, not bytes, so Urdu, Arabic and emoji are measured the way a person counts them.
