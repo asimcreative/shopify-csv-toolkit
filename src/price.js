@@ -35,9 +35,9 @@ export function updatePrices(csv, opts) {
   }
   if (opts.keepCompare && opts.scaleCompare) throw new Error('Use either --keep-compare or --scale-compare, not both');
   if (opts.scaleCompare && kind === 'set') throw new Error('--scale-compare cannot be used with --set');
-  if (!csv.has(C.price)) throw new Error('No "Variant Price" column in this file');
+  if (!csv.has(C.price)) throw new Error('No "Variant Price" or "Price" column in this file');
   if ((opts.keepCompare || opts.scaleCompare) && !csv.has(C.compareAtPrice)) {
-    throw new Error('No "Variant Compare At Price" column in this file');
+    throw new Error('No "Variant Compare At Price" or "Compare-at price" column in this file');
   }
 
   const filters = (opts.filters ?? []).map(parseFilter);

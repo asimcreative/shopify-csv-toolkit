@@ -25,13 +25,13 @@ export function validate(csv) {
   const errors = [];
   const warnings = [];
   const issue = (list, index, column, code, message, handle = null) =>
-    list.push({ row: index === null ? 1 : ProductCsv.rowNumber(index), column, handle, code, message });
+    list.push({ row: index === null ? 1 : ProductCsv.rowNumber(index), column: column === null ? null : csv.label(column), handle, code, message });
   const error = (...a) => issue(errors, ...a);
   const warn = (...a) => issue(warnings, ...a);
 
   // Header checks
   if (!csv.has(C.handle)) {
-    error(null, C.handle, 'missing-handle-column', 'No "Handle" column: this does not look like a Shopify product CSV');
+    error(null, C.handle, 'missing-handle-column', 'No "Handle" or "URL handle" column: this does not look like a Shopify product CSV');
     return finish(csv, errors, warnings);
   }
   const seen = new Map();
@@ -109,7 +109,7 @@ export function validate(csv) {
     // Images
     const src = csv.get(row, C.imageSrc);
     if (src !== '') {
-      if (!/^https?:\/\//i.test(src)) warn(i, C.imageSrc, 'image-not-url', `Image Src "${src}" is not an http(s) URL`, ctx);
+      if (!/^https?:\/\//i.test(src)) warn(i, C.imageSrc, 'image-not-url', `${csv.label(C.imageSrc)} "${src}" is not an http(s) URL`, ctx);
       if (csv.has(C.imageAlt) && csv.get(row, C.imageAlt) === '') {
         warn(i, C.imageAlt, 'image-alt-missing', 'Image has no alt text', ctx);
       }
@@ -128,7 +128,7 @@ export function validate(csv) {
     // Enumerations
     for (const col of BOOLEAN_COLUMNS) {
       const v = csv.get(row, col);
-      if (v !== '' && !/^(true|false)$/i.test(v)) warn(i, col, 'not-boolean', `${col} should be TRUE or FALSE, got "${v}"`, ctx);
+      if (v !== '' && !/^(true|false)$/i.test(v)) warn(i, col, 'not-boolean', `${csv.label(col)} should be TRUE or FALSE, got "${v}"`, ctx);
     }
     const status = csv.get(row, C.status);
     if (status !== '' && !STATUS_VALUES.has(status.toLowerCase())) {

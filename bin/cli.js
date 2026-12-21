@@ -241,14 +241,14 @@ async function cmdStats(file, o) {
     ['Variants', s.variants],
     ['Image rows', s.imageRows],
     ['Products without images', s.productsWithoutImages],
-    ['Variants without SKU', s.variantsWithoutSku ?? 'n/a (no Variant SKU column)'],
+    ['Variants without SKU', s.variantsWithoutSku ?? 'n/a (no SKU column)'],
     ['Vendors', `${s.vendors.length}: ${top(s.vendors)}`],
     ['Types', `${s.types.length}: ${top(s.types)}`],
   ];
   if (s.statuses) rows.push(['Status', top(s.statuses)]);
   rows.push([
     'Out of stock',
-    s.inventory ? `${s.inventory.outOfStock} of ${s.inventory.tracked} tracked variants` : 'n/a (no Variant Inventory Qty column)',
+    s.inventory ? `${s.inventory.outOfStock} of ${s.inventory.tracked} tracked variants` : 'n/a (no inventory quantity column)',
   ]);
   rows.push(['On sale (compare-at > price)', s.onSale]);
   rows.push(['Price range', s.price.counted ? `${s.price.min} - ${s.price.max}` : '-']);
