@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file. The format foll
 
 ## 1.1.0 - 2026-12-21
 
+Published to npm as `@asimcreative/shopify-csv-toolkit`.
+
 ### Added
 
 - `price` now warns when a fixed `--decrease` is larger than a variant's price and takes it to 0, and reports the count as `droppedToZero` in the `--json` summary. Before, those variants became free without any notice.

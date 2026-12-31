@@ -1,11 +1,12 @@
 {
-  "name": "shopify-csv-toolkit",
+  "name": "@asimcreative/shopify-csv-toolkit",
   "version": "1.1.0",
   "description": "Validate, reprice, summarise and split Shopify product CSV exports from the command line or from Node.js.",
   "type": "module",
   "main": "src/index.js",
   "exports": {
-    ".": "./src/index.js"
+    ".": "./src/index.js",
+    "./package.json": "./package.json"
   },
   "bin": {
     "shopify-csv-toolkit": "bin/cli.js",
@@ -32,7 +33,10 @@
     "ecommerce",
     "cli"
   ],
-  "author": "Muhammad Asim Saleem (https://www.asimsaleem.dev)",
+  "author": {
+    "name": "Muhammad Asim Saleem",
+    "url": "https://www.asimsaleem.dev"
+  },
   "license": "MIT",
   "homepage": "https://github.com/asimcreative/shopify-csv-toolkit#readme",
   "repository": {
@@ -44,6 +48,9 @@
   },
   "engines": {
     "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "dependencies": {
     "csv-parse": "^7.0.3",

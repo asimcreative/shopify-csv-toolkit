@@ -3,10 +3,10 @@
 Shopify CSV Toolkit is a free, open-source Node.js command-line tool for Shopify store owners and developers that validates, reprices, summarises and splits Shopify product CSV exports. Catch import problems before Shopify does, and run a store-wide price change without opening a spreadsheet. Built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
 
 ```bash
-npx github:asimcreative/shopify-csv-toolkit validate products_export.csv
+npx @asimcreative/shopify-csv-toolkit validate products_export.csv
 ```
 
-[![CI](https://github.com/asimcreative/shopify-csv-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/shopify-csv-toolkit/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) ![Node.js 20+](https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white) ![Dependencies: 2](https://img.shields.io/badge/dependencies-2-informational)
+[![CI](https://github.com/asimcreative/shopify-csv-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/shopify-csv-toolkit/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/@asimcreative/shopify-csv-toolkit.svg)](https://www.npmjs.com/package/@asimcreative/shopify-csv-toolkit) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) ![Node.js 20+](https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white) ![Dependencies: 2](https://img.shields.io/badge/dependencies-2-informational)
 
 Running several Shopify stores means the same CSV chores over and over: a supplier sends a sheet with `Rs 2,500` in the price column, an Eid sale needs 15% off one vendor's products with prices ending in 9, a 40 MB export has to go into another store in pieces. Spreadsheet apps are bad at all of this: they mangle multi-line `Body (HTML)` cells, strip leading zeros from barcodes and make it easy to sort variant rows away from their product.
 
@@ -48,18 +48,18 @@ This toolkit treats the CSV as data, not as a spreadsheet:
 
 ## Install
 
-Requires Node.js 20 or newer. Not on npm yet, so npm installs it straight from GitHub.
+Requires Node.js 20 or newer.
 
 ```bash
 # run without installing
-npx github:asimcreative/shopify-csv-toolkit validate products_export.csv
+npx @asimcreative/shopify-csv-toolkit validate products_export.csv
 
 # or install the commands globally: shopify-csv-toolkit and the shorter shopify-csv
-npm install -g github:asimcreative/shopify-csv-toolkit
+npm install -g @asimcreative/shopify-csv-toolkit
 shopify-csv validate products_export.csv
 ```
 
-Add a tag to pin a release, for example `npm install -g github:asimcreative/shopify-csv-toolkit#v1.1.0`.
+Add a version to pin a release, for example `npm install -g @asimcreative/shopify-csv-toolkit@1.1.0`.
 
 From a clone:
 
@@ -357,10 +357,10 @@ shopify-csv validate import.csv --json | jq -r '(.errors + .warnings)[] | [.row,
 
 ## Library use
 
-Add it to a project with `npm install github:asimcreative/shopify-csv-toolkit`, then:
+Add it to a project with `npm install @asimcreative/shopify-csv-toolkit`, then:
 
 ```js
-import { ProductCsv, validate, updatePrices, computeStats, splitCsv } from 'shopify-csv-toolkit';
+import { ProductCsv, validate, updatePrices, computeStats, splitCsv } from '@asimcreative/shopify-csv-toolkit';
 
 const csv = await ProductCsv.fromFile('products_export.csv');
 
