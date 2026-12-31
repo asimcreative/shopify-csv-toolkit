@@ -59,7 +59,7 @@ npm install -g @asimcreative/shopify-csv-toolkit
 shopify-csv validate products_export.csv
 ```
 
-Add a version to pin a release, for example `npm install -g @asimcreative/shopify-csv-toolkit@1.1.0`.
+Add a version to pin a release, for example `npm install -g @asimcreative/shopify-csv-toolkit@1.1.1`.
 
 From a clone:
 
